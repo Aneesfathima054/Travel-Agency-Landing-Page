@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo - Explore the World With Us</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Animations */
+        @keyframes fadeInZoom {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes liftUp {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-10px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .tagline-animate {
+            animation: fadeInZoom 1.2s ease-out;
+        }
+
+        .card-hover:hover {
+            animation: liftUp 0.6s ease-out forwards;
+        }
+
+        .pricing-card-hover {
+            transition: all 0.3s ease-out;
+        }
+
+        .pricing-card-hover:hover {
+            border-color: #ff8c42;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 140, 66, 0.2);
+        }
+
+        .pricing-card-hover.highlighted:hover {
+            border-color: #10b981;
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
+        }
+
+        .best-value {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero background overlay */
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+                url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80') center/cover;
+            position: relative;
+        }
+
+        /* Navigation hover effect */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #ff8c42;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: #ff8c42;
+        }
+
+        /* Button hover effect */
+        .btn-book-now {
+            transition: all 0.3s ease;
+        }
+
+        .btn-book-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 140, 66, 0.3);
+        }
+
+        /* Destination card shadows */
+        .destination-card {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        /* Fade in animation for cards on scroll */
+        .fade-in {
+            animation: slideInUp 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="bg-white">
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center">
+                    <h1 class="text-3xl font-bold text-blue-600">🌍 TravelGo</h1>
+                </div>
+                <ul class="hidden md:flex space-x-8">
+                    <li><a href="#home" class="nav-link text-gray-700 font-medium">Home</a></li>
+                    <li><a href="#destinations" class="nav-link text-gray-700 font-medium">Destinations</a></li>
+                    <li><a href="#packages" class="nav-link text-gray-700 font-medium">Packages</a></li>
+                    <li><a href="#contact" class="nav-link text-gray-700 font-medium">Contact</a></li>
+                </ul>
+                <button class="md:hidden bg-blue-600 text-white px-4 py-2 rounded-lg">Menu</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section h-screen flex items-center justify-center text-center text-white">
+        <div class="max-w-3xl mx-auto px-4">
+            <h2 class="tagline-animate text-5xl md:text-6xl font-bold mb-6">
+                Explore the World With Us
+            </h2>
+            <p class="text-lg md:text-xl mb-8 opacity-90">
+                Discover breathtaking destinations and unforgettable experiences
+            </p>
+            <button class="btn-book-now bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg text-lg">
+                Start Your Journey
+            </button>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Featured Destinations</h2>
+                <p class="text-gray-600 text-lg">Discover some of the most beautiful places on Earth</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Destination Card 1 -->
+                <div class="destination-card card-hover bg-white overflow-hidden transform transition-all duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500&q=80" 
+                         alt="Paris" class="w-full h-64 object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Paris, France</h3>
+                            <p class="text-gray-600 mb-4">
+                                Experience the magic of the City of Light with iconic landmarks, world-class museums, and exquisite cuisine.
+                            </p>
+                            <span class="text-orange-500 font-semibold">From $1,299</span>
+                        </div>
+                        <button class="btn-book-now mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="destination-card card-hover bg-white overflow-hidden transform transition-all duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1604537529428-15bcbeecfe4d?w=500&q=80" 
+                         alt="Tokyo" class="w-full h-64 object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Tokyo, Japan</h3>
+                            <p class="text-gray-600 mb-4">
+                                Immerse yourself in a vibrant blend of ancient traditions and cutting-edge modernity in Japan's bustling capital.
+                            </p>
+                            <span class="text-orange-500 font-semibold">From $1,599</span>
+                        </div>
+                        <button class="btn-book-now mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="destination-card card-hover bg-white overflow-hidden transform transition-all duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&q=80" 
+                         alt="Bali" class="w-full h-64 object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">Bali, Indonesia</h3>
+                            <p class="text-gray-600 mb-4">
+                                Relax on pristine beaches, explore ancient temples, and discover the spiritual soul of this tropical paradise.
+                            </p>
+                            <span class="text-orange-500 font-semibold">From $899</span>
+                        </div>
+                        <button class="btn-book-now mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 -->
+                <div class="destination-card card-hover bg-white overflow-hidden transform transition-all duration-300 flex flex-col">
+                    <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500&q=80" 
+                         alt="New York" class="w-full h-64 object-cover">
+                    <div class="p-6 flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold text-gray-800 mb-2">New York, USA</h3>
+                            <p class="text-gray-600 mb-4">
+                                Experience the energy of the city that never sleeps with world-famous attractions and diverse neighborhoods.
+                            </p>
+                            <span class="text-orange-500 font-semibold">From $1,199</span>
+                        </div>
+                        <button class="btn-book-now mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg">
+                            Book Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packages Section -->
+    <section id="packages" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Travel Packages</h2>
+                <p class="text-gray-600 text-lg">Choose the perfect package for your next adventure</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic Package -->
+                <div class="pricing-card-hover border-2 border-gray-300 rounded-lg p-8 bg-white">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Basic</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-blue-600">$599</span>
+                        <span class="text-gray-600 ml-2">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-700">
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> 3 Days / 2 Nights
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Hotel Accommodation
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Daily Breakfast
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Guided City Tour
+                        </li>
+                    </ul>
+                    <button class="btn-book-now w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-lg">
+                        Book Now
+                    </button>
+                </div>
+
+                <!-- Premium Package (Highlighted) -->
+                <div class="pricing-card-hover highlighted border-2 border-green-500 rounded-lg p-8 bg-gray-50 transform scale-105 shadow-lg">
+                    <div class="best-value text-white text-center py-2 rounded mb-4 font-bold">
+                        Best Value
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Premium</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-green-600">$1,099</span>
+                        <span class="text-gray-600 ml-2">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-700">
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> 5 Days / 4 Nights
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> 4-Star Hotel
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Meals Included
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Guided Tours & Activities
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Airport Transfers
+                        </li>
+                    </ul>
+                    <button class="btn-book-now w-full best-value text-white font-bold py-3 px-6 rounded-lg hover:bg-green-700">
+                        Book Now
+                    </button>
+                </div>
+
+                <!-- Luxury Package -->
+                <div class="pricing-card-hover border-2 border-orange-400 rounded-lg p-8 bg-white">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Luxury</h3>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold text-orange-500">$2,299</span>
+                        <span class="text-gray-600 ml-2">/person</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-700">
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> 7 Days / 6 Nights
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> 5-Star Resort
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> All Meals & Drinks
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Private Tours
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Concierge Service
+                        </li>
+                        <li class="flex items-center">
+                            <span class="text-green-500 font-bold mr-3">✓</span> Travel Insurance
+                        </li>
+                    </ul>
+                    <button class="btn-book-now w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-lg">
+                        Book Now
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <!-- Contact Info 1 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">📍 Address</h3>
+                    <p class="text-blue-100">
+                        123 Travel Street<br>
+                        Adventure City, AC 12345<br>
+                        United States
+                    </p>
+                </div>
+
+                <!-- Contact Info 2 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">📞 Contact Us</h3>
+                    <p class="text-blue-100">
+                        Phone: +1 (555) 123-4567<br>
+                        Email: info@travelgo.com<br>
+                        Hours: 9 AM - 6 PM (EST)
+                    </p>
+                </div>
+
+                <!-- Contact Info 3 -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">Follow Us</h3>
+                    <div class="flex justify-center space-x-6">
+                        <a href="#" class="hover:text-orange-400 transition text-2xl">f</a>
+                        <a href="#" class="hover:text-orange-400 transition text-2xl">𝕏</a>
+                        <a href="#" class="hover:text-orange-400 transition text-2xl">📷</a>
+                        <a href="#" class="hover:text-orange-400 transition text-2xl">in</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-blue-400 mt-8 pt-8 text-center">
+                <p class="text-blue-100">
+                    &copy; 2026 TravelGo Agency. All rights reserved. | 
+                    <a href="#" class="hover:text-orange-400 transition">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-orange-400 transition">Terms of Service</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add animation on scroll for destination cards
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.destination-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
